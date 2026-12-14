@@ -39,7 +39,7 @@ Wählt euren Agenten und startet ihn neu. Erstellt den Change `signal-auslagern`
 
 ## 2 · Review einrichten
 
-Spielt den Änderungsvorschlag einmal ein.
+Normalerweise setzt jetzt ein Agent die Tasks eures Changes um (OpenSpec *apply*). In dieser Übung ersetzt ein fertiger Patch diesen Schritt. So prüfen alle Teams denselben Diff, und ihr könnt eure Reviews vergleichen. Spielt den Vorschlag einmal ein.
 
 ```sh
 git apply --check probe/signal.patch
