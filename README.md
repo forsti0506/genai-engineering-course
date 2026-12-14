@@ -53,7 +53,7 @@ git diff -- Program.cs
 2. Schreibt `agents/reviewer.md`. Fordert Fundstelle, Eingabe, Soll, Ist und Auswirkung. Legt fest, wann `STOPP` gilt.
 3. Gebt denselben Diff und Auftrag einer zweiten frischen Sitzung mit eurer Rolle. Könnt ihr aus beiden Antworten dieselbe Freigabeentscheidung ableiten?
 
-Bewahrt den Vorschlag für Station 3 auf. Der Ordner `agents/` ist unsere Projektkonvention.
+Bewahrt den Vorschlag für Station 3 auf. Der Ordner `agents/` ist unsere Projektkonvention: Kein Agent liest ihn automatisch. Verweist darauf, zum Beispiel aus `AGENTS.md`, oder übergebt die Datei ausdrücklich.
 
 ## 3 · Ablauf steuern
 
