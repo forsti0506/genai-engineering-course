@@ -7,7 +7,7 @@ NewsSignal ist ein kleines C#-Modul, das fiktive Börsenmeldungen bewertet. Ihr 
 Ihr braucht Git und das .NET 10 SDK. Beim ersten Start lädt NuGet das C#-SDK für MCP.
 
 ```sh
-git clone -b mcp-start https://github.com/forsti0506/genai-engineering-course.git
+git clone https://github.com/forsti0506/genai-engineering-course.git
 cd genai-engineering-course
 dotnet run -- ABL
 ```
