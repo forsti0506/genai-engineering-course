@@ -18,7 +18,13 @@ N1 meldet einen Gewinnanstieg (+1 nach R1). N2 meldet mehr Kreditausfälle (−2
 
 ## Factory ausprobieren
 
-Starte den [Orchestrator](agents/orchestrator.md) mit Sonnet. Die [Modellwahl](AGENTS.md) gilt je Schritt. Unterstützt dein Coding-Tool keinen automatischen Wechsel, nutze getrennte Sitzungen.
+Die drei [Rollen](agents/) enthalten Modell und Werkzeuge im YAML-Kopf. Mit Claude Code startest du den [Orchestrator](agents/orchestrator.md) im geklonten Projekt so.
+
+```sh
+claude --plugin-dir . --agent genai-engineering-course:orchestrator
+```
+
+Bei einem anderen Ordnernamen ersetzt du `genai-engineering-course` durch diesen Namen. Für einzelne OpenSpec-Schritte und das Standard-Code-Review gilt die [Modellwahl](AGENTS.md). Unterstützt dein Tool keinen Modellwechsel, nutze getrennte Sitzungen.
 
 | Schritt | Modell | Ergebnis |
 | --- | --- | --- |

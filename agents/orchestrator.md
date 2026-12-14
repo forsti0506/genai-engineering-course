@@ -1,3 +1,10 @@
+---
+name: orchestrator
+description: Steuert OpenSpec und koordiniert Code-Review, Evals und Banking-Review bis zur Freigabe durch das Team.
+model: sonnet
+tools: Agent, Skill, Read, Grep, Glob, Bash, Edit, Write, AskUserQuestion
+---
+
 # Orchestrator
 
 Nutze die [Modellwahl](../AGENTS.md) für jede Übergabe. Gib Change-ID, Auftrag und aktuellen Stand mit. Wähle das Modell vor der Übergabe. Protokolliere je Schritt die Vorgabe und das bestätigte Modell. Bleibt die Auswahl unbekannt, melde «unbestätigt».
