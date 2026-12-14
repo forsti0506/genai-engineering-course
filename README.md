@@ -4,10 +4,10 @@ NewsSignal ist ein kleines C#-Modul, das fiktive Börsenmeldungen bewertet. Ihr 
 
 ## Lokal starten
 
-Pro Team braucht ihr eine lokale Kopie, Git und das .NET 10 SDK.
+Ihr braucht Git und das .NET 10 SDK. Beim ersten Start lädt NuGet das C#-SDK für MCP.
 
 ```sh
-git clone https://github.com/forsti0506/genai-engineering-course.git
+git clone -b mcp-start https://github.com/forsti0506/genai-engineering-course.git
 cd genai-engineering-course
 dotnet run -- ABL
 ```
@@ -18,7 +18,13 @@ dotnet run -- ABL
 | HFW | Hafenwerk | `HFW \| POSITIV` |
 | TNO | Technova | `TNO \| KEINE BEWERTUNG` |
 
-Probiert auch `dotnet run -- HFW` und `dotnet run -- TNO`. Die Meldungen und Punktwerte stehen in [Program.cs](Program.cs).
+Probiert auch `dotnet run -- HFW` und `dotnet run -- TNO`.
+
+### Woher kommen die Meldungen?
+
+Die C#-App startet einen lokalen [MCP-Server](NewsMcp.cs) über stdio. Nur dessen Tool `fetch_news` liest die fiktiven [Meldungen](news.json). Die [Hausregeln](Hausregeln.cs) vergeben die Punkte. Wenn der Abruf scheitert, bricht die App ab.
+
+Mit `NEWS_MCP_TRACE=1 dotnet run -- ABL` zeigt Bash den tatsächlichen Aufruf und die Trefferzahl. In PowerShell setzt ihr vorher `$env:NEWS_MCP_TRACE = "1"` und startet dann `dotnet run -- ABL`.
 
 ## 1 · OpenSpec integrieren
 

@@ -1,9 +1,9 @@
 --- a/Program.cs
 +++ b/Program.cs
-@@ -14,15 +14,18 @@
+@@ -23,13 +23,16 @@
+     return 1;
+ }
  
- string kuerzel = args[0].Trim().ToUpperInvariant();
- var treffer = meldungen.Where(m => m.Firma == kuerzel).ToArray();
 -int punkte = treffer.Sum(m => m.Punkte);
 -string signal = treffer.Length == 0 ? "KEINE BEWERTUNG" : punkte switch
 -{
@@ -15,8 +15,8 @@
 +string signal = BestimmeSignal(treffer);
  Console.WriteLine($"{kuerzel} | {signal}");
  return 0;
- 
-+static string BestimmeSignal(Meldung[] treffer)
++
++static string BestimmeSignal(Treffer[] treffer)
 +{
 +    return treffer.Sum(m => m.Punkte) switch
 +    {
@@ -25,5 +25,3 @@
 +        _   => "NEUTRAL"
 +    };
 +}
-+
- record Meldung(string Firma, string Quelle, string Titel, string Regel, int Punkte);

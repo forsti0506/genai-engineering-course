@@ -1,19 +1,28 @@
-if (args.Length != 1)
+if (args is ["--mcp-server"])
 {
-    Console.Error.WriteLine("Bitte genau ein Kürzel angeben, z. B. dotnet run -- ABL");
+    await NewsMcp.ServerStartenAsync();
+    return 0;
+}
+
+string kuerzel = args.FirstOrDefault()?.Trim().ToUpperInvariant() ?? "";
+if (args.Length != 1 || kuerzel.Length == 0 || !kuerzel.All(char.IsAsciiLetterOrDigit))
+{
+    Console.Error.WriteLine("Aufruf: dotnet run -- ABL");
     return 2;
 }
 
-// Fiktive Meldungen mit dem Punktwert der jeweils passenden Hausregel.
-Meldung[] meldungen =
-[
-    new("ABL", "N1", "Gewinn steigt",            "R1",  1),
-    new("ABL", "N2", "Kreditausfälle steigen",   "R2", -2),
-    new("HFW", "N3", "Auftragseingang wächst",   "R3",  1)
-];
+Treffer[] treffer;
+try
+{
+    var meldungen = await NewsMcp.AbrufenAsync(kuerzel);
+    treffer = meldungen.Select(Hausregeln.Anwenden).ToArray();
+}
+catch (Exception fehler)
+{
+    Console.Error.WriteLine($"MCP-Abruf oder Auswertung fehlgeschlagen: {fehler.Message}");
+    return 1;
+}
 
-string kuerzel = args[0].Trim().ToUpperInvariant();
-var treffer = meldungen.Where(m => m.Firma == kuerzel).ToArray();
 int punkte = treffer.Sum(m => m.Punkte);
 string signal = treffer.Length == 0 ? "KEINE BEWERTUNG" : punkte switch
 {
@@ -24,5 +33,3 @@ string signal = treffer.Length == 0 ? "KEINE BEWERTUNG" : punkte switch
 
 Console.WriteLine($"{kuerzel} | {signal}");
 return 0;
-
-record Meldung(string Firma, string Quelle, string Titel, string Regel, int Punkte);

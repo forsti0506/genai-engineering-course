@@ -1,0 +1,5 @@
+[
+  { "id": "N1", "ticker": "ABL", "titel": "Gewinn steigt",          "ereignis": "Gewinnanstieg" },
+  { "id": "N2", "ticker": "ABL", "titel": "Kreditausfälle steigen", "ereignis": "MehrKreditausfälle" },
+  { "id": "N3", "ticker": "HFW", "titel": "Auftragseingang wächst", "ereignis": "MehrAufträge" }
+]
