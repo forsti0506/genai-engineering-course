@@ -1,0 +1,5 @@
+schema: spec-driven
+context: |
+  NewsSignal ist eine C#-Konsolenanwendung mit fiktiven Meldungen.
+  Schreibe auf Deutsch. Behalte die englischen OpenSpec-Überschriften und MUST bei.
+  Dokumentiere das beobachtbare Verhalten mit konkreten Aufrufen und Sollwerten.

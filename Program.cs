@@ -23,13 +23,18 @@ catch (Exception fehler)
     return 1;
 }
 
-int punkte = treffer.Sum(m => m.Punkte);
-string signal = treffer.Length == 0 ? "KEINE BEWERTUNG" : punkte switch
-{
-    > 0 => "POSITIV",
-    < 0 => "NEGATIV",
-    _   => "NEUTRAL"
-};
-
+string signal = BestimmeSignal(treffer);
 Console.WriteLine($"{kuerzel} | {signal}");
 return 0;
+
+static string BestimmeSignal(Treffer[] treffer)
+{
+    if (treffer.Length == 0) return "KEINE BEWERTUNG";
+
+    return treffer.Sum(m => m.Punkte) switch
+    {
+        > 0 => "POSITIV",
+        < 0 => "NEGATIV",
+        _   => "NEUTRAL"
+    };
+}

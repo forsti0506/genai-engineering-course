@@ -1,62 +1,30 @@
-# AI Factory mit NewsSignal
+# NewsSignal · Musterlösung
 
-NewsSignal ist ein kleines C#-Modul, das fiktive Börsenmeldungen bewertet. Ihr baut die Factory in Markdown und setzt damit am Ende ein neues Feature um.
-
-## Lokal starten
-
-Ihr braucht Git und das .NET 10 SDK. Beim ersten Start lädt NuGet das C#-SDK für MCP.
+Den Startcode findet ihr auf dem Workshop-Branch. Hier seht ihr, wie ein Coding-Agent den Ablauf in [AGENTS.md](AGENTS.md) steuert. Zum Ausführen der C#-App genügt das .NET 10 SDK. Beim ersten Build lädt NuGet das MCP-SDK.
 
 ```sh
-git clone -b mcp-start https://github.com/forsti0506/genai-engineering-course.git
+git clone -b musterloesung https://github.com/forsti0506/genai-engineering-course.git
 cd genai-engineering-course
 dotnet run -- ABL
 ```
 
-| Kürzel | Fiktive Firma | Erwartete Ausgabe |
-| --- | --- | --- |
-| ABL | Alpenblick Bank | `ABL \| NEGATIV` |
-| HFW | Hafenwerk | `HFW \| POSITIV` |
-| TNO | Technova | `TNO \| KEINE BEWERTUNG` |
+## So arbeitet die Factory
 
-Probiert auch `dotnet run -- HFW` und `dotnet run -- TNO`.
+| Station | Entscheidung |
+| --- | --- |
+| [OpenSpec](openspec/specs/news-signal/spec.md) | Welche Ausgabe erwarten wir? |
+| [Review](review.md) | Welche Abweichung lässt sich reproduzieren? |
+| [Orchestrator](AGENTS.md) | Nachbessern oder nach spätestens drei Runden stoppen? |
+| [Evals](evals.md) | Welche Fälle sichern die Änderung ab? |
 
-### Woher kommen die Meldungen?
+Die Markdown-Dateien leiten den Coding-Agenten an. Der Mensch gibt die Änderung frei.
 
-Die C#-App startet einen lokalen [MCP-Server](NewsMcp.cs) über stdio. Nur dessen Tool `fetch_news` liest die fiktiven [Meldungen](news.json). Die [Hausregeln](Hausregeln.cs) vergeben die Punkte. Wenn der Abruf scheitert, bricht die App ab.
+## Beispiel für das Review
 
-Mit `NEWS_MCP_TRACE=1 dotnet run -- ABL` zeigt Bash den tatsächlichen Aufruf und die Trefferzahl. In PowerShell setzt ihr vorher `$env:NEWS_MCP_TRACE = "1"` und startet dann `dotnet run -- ABL`.
+Der [Übungspatch](probe/signal.patch) gehört zum Startcode. Er liefert für TNO fälschlich `NEUTRAL`, weil auch eine leere Liste die Summe null hat. [BestimmeSignal](Program.cs) prüft zuerst, ob es überhaupt Treffer gibt. Das Ergebnis ist wieder `TNO | KEINE BEWERTUNG`.
 
-## 1 · OpenSpec integrieren
+## Woher kommen die Meldungen?
 
-Für die Übungen braucht ihr einen Coding-Agenten und Node.js ab 22.20. Installiert die OpenSpec-CLI, falls sie fehlt.
+Die App startet einen separaten [MCP-Server](NewsMcp.cs) über stdio. Dessen Tool `fetch_news` liest [fiktive Meldungen](news.json). Die [Hausregeln](Hausregeln.cs) vergeben die Punkte. Bei einem MCP-Fehler bleibt stdout leer.
 
-```sh
-npm install -g @fission-ai/openspec@2.4.1
-openspec init
-```
-
-Wählt euren Agenten und startet ihn neu. Erstellt den Change `signal-auslagern`. Die Berechnung soll in eine eigene Methode. Haltet fest, welche Ausgaben gleich bleiben müssen. Lasst den Code noch unverändert.
-
-## 2 · Review einrichten
-
-Spielt den Änderungsvorschlag einmal ein.
-
-```sh
-git apply --check probe/signal.patch
-git apply probe/signal.patch
-git diff -- Program.cs
-```
-
-Schreibt `review.md`. Lasst den Agenten den Vorschlag in einer neuen Sitzung am Auftrag prüfen. Verlangt für jede Abweichung einen Beleg. Die Korrektur folgt in Station 3.
-
-## 3 · Ablauf steuern
-
-Legt in `AGENTS.md` fest, wann der Agent korrigiert, erneut prüft oder an euch übergibt. Probiert den Ablauf am Vorschlag aus. Nach spätestens drei erfolglosen Runden übernimmt das Team.
-
-## 4 · Evals ergänzen (optional)
-
-Haltet in `evals.md` Eingaben und Sollwerte fest. Prüft, ob die Fälle den ursprünglichen Vorschlag und die Korrektur unterscheiden.
-
-**Zum Abschluss jeder Station** zeigt ihr einem anderen Team ein Ergebnis, holt Feedback ein und bessert nach. Den Feature-Auftrag bekommt ihr um 16.00 Uhr.
-
-[OpenSpec](https://github.com/Fission-AI/OpenSpec#quick-start) · [AGENTS.md](https://agents.md/) · [Codex mit Ollama](https://docs.ollama.com/integrations/codex)
+In Bash zeigt `NEWS_MCP_TRACE=1 dotnet run -- ABL` den Aufruf und die Trefferzahl. In PowerShell setzt ihr vor dem Start `$env:NEWS_MCP_TRACE = "1"`.
