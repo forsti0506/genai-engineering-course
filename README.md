@@ -1,6 +1,6 @@
 # NewsSignal · Musterlösung
 
-Das [Startprojekt](https://github.com/forsti0506/genai-engineering-course/tree/mcp-start) enthält die Übung. Für die Musterlösung braucht ihr das .NET 10 SDK. Beim ersten Build lädt NuGet das MCP-SDK.
+Das [Startprojekt](https://github.com/forsti0506/genai-engineering-course/tree/main) enthält die Übung. Für die Musterlösung braucht ihr das .NET 10 SDK. Beim ersten Build lädt NuGet das MCP-SDK.
 
 ```sh
 git clone -b musterloesung https://github.com/forsti0506/genai-engineering-course.git
