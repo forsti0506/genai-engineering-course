@@ -47,15 +47,17 @@ git apply probe/signal.patch
 git diff -- Program.cs
 ```
 
-Schreibt `review.md`. Lasst den Agenten den Vorschlag in einer neuen Sitzung am Auftrag prüfen. Verlangt für jede Abweichung einen Beleg. Die Korrektur folgt in Station 3.
+Legt `.github/agents/reviewer.agent.md` mit YAML-Kopf an. Gebt der Rolle einen Namen, eine Beschreibung und Leserechte. Darunter beschreibt ihr in Markdown, wie sie den Vorschlag gegen den Auftrag prüft. Verlangt für jede Abweichung einen Beleg. Die Korrektur folgt in Station 3.
 
 ## 3 · Ablauf steuern
 
-Legt in `AGENTS.md` fest, wann der Agent korrigiert, erneut prüft oder an euch übergibt. Probiert den Ablauf am Vorschlag aus. Nach spätestens drei erfolglosen Runden übernimmt das Team.
+Verweist in `AGENTS.md` auf `.github/agents/orchestrator.agent.md`. Die Hauptsitzung steuert Korrektur und erneutes Review. Probiert den Ablauf am Vorschlag aus. Nach spätestens drei erfolglosen Runden übernimmt das Team.
 
 ## 4 · Evals ergänzen (optional)
 
-Haltet in `evals.md` Eingaben und Sollwerte fest. Prüft, ob die Fälle den ursprünglichen Vorschlag und die Korrektur unterscheiden.
+Legt `.github/agents/evaluator.agent.md` mit Eingaben und Sollwerten an. Lasst den Orchestrator Review und Evals parallel auf demselben Stand starten. Erkennt der Evaluator den Unterschied zwischen Vorschlag und Korrektur?
+
+**Profile laden** – startet nach Änderungen eine neue Sitzung. [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli) erkennt die Markdown-Profile direkt. Für [Codex](https://developers.openai.com/codex/subagents/) legt ihr pro Subagent eine TOML-Datei in `.codex/agents/` an. Verweist in `developer_instructions` auf das jeweilige Markdown-Profil.
 
 **Zum Abschluss jeder Station** zeigt ihr einem anderen Team ein Ergebnis, holt Feedback ein und bessert nach. Den Feature-Auftrag bekommt ihr um 16.00 Uhr.
 
