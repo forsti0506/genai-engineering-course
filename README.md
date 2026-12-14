@@ -47,17 +47,21 @@ git apply probe/signal.patch
 git diff -- Program.cs
 ```
 
-Legt `.github/agents/reviewer.agent.md` mit YAML-Kopf an. Gebt der Rolle einen Namen, eine Beschreibung und Leserechte. Darunter beschreibt ihr in Markdown, wie sie den Vorschlag gegen den Auftrag prüft. Verlangt für jede Abweichung einen Beleg. Die Korrektur folgt in Station 3.
+**Warum ein eigener Reviewer?** Ein Standardreview kann Fehler finden. Mit einer eigenen Rolle legt ihr fest, welche Fachregel bei jeder Änderung geprüft wird und welcher Befund die Freigabe stoppt.
+
+1. Lasst den Diff in einer frischen Sitzung mit einem allgemeinen Review gegen den OpenSpec-Auftrag prüfen.
+2. Schreibt `agents/reviewer.md`. Fordert Fundstelle, Eingabe, Soll, Ist und Auswirkung. Legt fest, wann `STOPP` gilt.
+3. Gebt denselben Diff und Auftrag einer zweiten frischen Sitzung mit eurer Rolle. Könnt ihr aus beiden Antworten dieselbe Freigabeentscheidung ableiten?
+
+Bewahrt den Vorschlag für Station 3 auf. Der Ordner `agents/` ist unsere Projektkonvention.
 
 ## 3 · Ablauf steuern
 
-Verweist in `AGENTS.md` auf `.github/agents/orchestrator.agent.md`. Die Hauptsitzung steuert Korrektur und erneutes Review. Probiert den Ablauf am Vorschlag aus. Nach spätestens drei erfolglosen Runden übernimmt das Team.
+Verweist in `AGENTS.md` auf `agents/orchestrator.md`. Die Hauptsitzung übergibt einem neuen Subagenten ausdrücklich `agents/reviewer.md` und den Auftrag. Eine getrennte Sitzung geht auch. Korrigiert den Vorschlag, prüft erneut und übergebt nach spätestens drei erfolglosen Runden ans Team.
 
 ## 4 · Evals ergänzen (optional)
 
-Legt `.github/agents/evaluator.agent.md` mit Eingaben und Sollwerten an. Lasst den Orchestrator Review und Evals parallel auf demselben Stand starten. Erkennt der Evaluator den Unterschied zwischen Vorschlag und Korrektur?
-
-**Profile laden** – startet nach Änderungen eine neue Sitzung. [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli) erkennt die Markdown-Profile direkt. Für [Codex](https://developers.openai.com/codex/subagents/) legt ihr pro Subagent eine TOML-Datei in `.codex/agents/` an. Verweist in `developer_instructions` auf das jeweilige Markdown-Profil.
+Legt in `agents/evaluator.md` Eingaben und Sollwerte fest. Lasst Review und Evals parallel auf demselben Stand laufen. Erkennt der Evaluator den Unterschied zwischen Vorschlag und Korrektur?
 
 **Zum Abschluss jeder Station** zeigt ihr einem anderen Team ein Ergebnis, holt Feedback ein und bessert nach. Den Feature-Auftrag bekommt ihr um 16.00 Uhr.
 
