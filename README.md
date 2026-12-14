@@ -1,6 +1,6 @@
 # NewsSignal · Musterlösung
 
-Das [Startprojekt](https://github.com/forsti0506/genai-engineering-course/tree/mcp-start) enthält die Übung. Hier folgt ein Coding-Agent dem Ablauf in [AGENTS.md](AGENTS.md). Zum Ausführen der C#-App genügt das .NET 10 SDK. Beim ersten Build lädt NuGet das MCP-SDK.
+Das [Startprojekt](https://github.com/forsti0506/genai-engineering-course/tree/mcp-start) enthält die Übung. Für die Musterlösung braucht ihr das .NET 10 SDK. Beim ersten Build lädt NuGet das MCP-SDK.
 
 ```sh
 git clone -b musterloesung https://github.com/forsti0506/genai-engineering-course.git
@@ -16,16 +16,19 @@ ABL | NEGATIV | N1/R1, N2/R2
 
 N1 meldet einen Gewinnanstieg (+1 nach R1). N2 meldet mehr Kreditausfälle (−2 nach R2). Die fiktive Alpenblick Bank erhält ein negatives Signal.
 
-## So arbeitet die Factory
+## Factory ausprobieren
 
-| Station | Entscheidung |
+**Copilot CLI** – öffnet im Projekt eine neue Sitzung und wählt mit `/agent` den `orchestrator`. **Codex** – startet im Projekt eine neue Sitzung. [AGENTS.md](AGENTS.md) weist der Hauptsitzung die Orchestrierung zu. Die [zwei Codex-Profile](.codex/agents/) verweisen auf dieselben Markdown-Anweisungen.
+
+> Prüfe die Beleganzeige gegen die aktuelle OpenSpec-Spezifikation. Starte dafür reviewer und evaluator parallel, warte auf beide und zeige mir die Befunde. Ändere keinen Code.
+
+| Rolle | Aufgabe |
 | --- | --- |
-| [OpenSpec](openspec/specs/news-signal/spec.md) | Welche Ausgabe erwarten wir? |
-| [Review](review.md) | Welche Abweichung lässt sich reproduzieren? |
-| [Orchestrator](AGENTS.md) | Nachbessern oder nach spätestens drei Runden stoppen? |
-| [Evals](evals.md) | Welche Fälle sichern die Änderung ab? |
+| [orchestrator](.github/agents/orchestrator.agent.md) | Liest den [Auftrag](openspec/specs/news-signal/spec.md), delegiert und stoppt nach höchstens drei Prüfrunden. |
+| [reviewer](.github/agents/reviewer.agent.md) | Vergleicht Code und Auftrag unabhängig und dokumentiert Abweichungen. |
+| [evaluator](.github/agents/evaluator.agent.md) | Führt die sechs Beispiele und Gegenproben aus. |
 
-Für eine Probe im Agenten reicht der Auftrag „Prüfe die Beleganzeige anhand von `AGENTS.md` und der aktuellen Spec. Ändere keine Dateien.“ Die beiden abgeschlossenen Changes liegen im [OpenSpec-Archiv](openspec/changes/archive).
+Das Team gibt die Änderung frei. Die abgeschlossenen Changes liegen im [OpenSpec-Archiv](openspec/changes/archive).
 
 ## Beispiel für das Review
 

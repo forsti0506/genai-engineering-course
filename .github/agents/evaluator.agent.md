@@ -1,6 +1,14 @@
-# Evals für NewsSignal
+---
+name: evaluator
+description: Führt die NewsSignal-Evals aus und prüft Exitcode, Signal und Belege.
+tools: [read, search, execute]
+---
 
-Baue mit `dotnet build -warnaserror`. Führe die Fälle auf demselben Stand aus. Vergleiche stdout exakt und prüfe den Exitcode. Halte pro Abweichung Soll und Ist fest.
+# Evals
+
+Arbeite im Projektstamm auf dem übergebenen Stand. Ändere keinen Quellcode. Prüfe die Beispiele und Gegenproben gegen die Spec. Liefere pro Abweichung Befehl, Soll, Ist und Exitcode.
+
+Melde den geprüften Stand und `OK` nur bei vollständigem Erfolg. Bei Fehlern oder fehlenden Belegen melde `STOPP` mit dem Grund. Verwende für Gegenproben separate temporäre Kopien der Build-Ausgabe.
 
 ## Ausführbare Beispiele für Bash oder Git Bash
 
