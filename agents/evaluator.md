@@ -1,12 +1,6 @@
----
-name: evaluator
-description: Führt die NewsSignal-Evals aus und prüft Exitcode, Signal und Belege.
-tools: [read, search, execute]
----
-
 # Evals
 
-Arbeite im Projektstamm auf dem übergebenen Stand. Ändere keinen Quellcode. Prüfe die Beispiele und Gegenproben gegen die Spec. Liefere pro Abweichung Befehl, Soll, Ist und Exitcode.
+Arbeite im Projektstamm auf dem übergebenen Stand. Ändere keinen Quellcode. Prüfe die Beispiele und Gegenproben gegen die [Spec](../openspec/specs/news-signal/spec.md). Liefere pro Abweichung Befehl, Soll, Ist und Exitcode.
 
 Melde den geprüften Stand und `OK` nur bei vollständigem Erfolg. Bei Fehlern oder fehlenden Belegen melde `STOPP` mit dem Grund. Verwende für Gegenproben separate temporäre Kopien der Build-Ausgabe.
 

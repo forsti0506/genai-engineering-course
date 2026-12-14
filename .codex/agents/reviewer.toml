@@ -1,3 +1,0 @@
-name = "reviewer"
-description = "Unabhängiges, lesendes Review des NewsSignal-Codes gegen OpenSpec."
-developer_instructions = "Lies im Projekt .github/agents/reviewer.agent.md und folge dem Markdown-Text unter dem YAML-Kopf. Bleibe in dieser Rolle und ändere keine Dateien."

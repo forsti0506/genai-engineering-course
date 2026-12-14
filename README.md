@@ -18,21 +18,25 @@ N1 meldet einen Gewinnanstieg (+1 nach R1). N2 meldet mehr Kreditausfälle (−2
 
 ## Factory ausprobieren
 
-**Copilot CLI** – öffnet im Projekt eine neue Sitzung und wählt mit `/agent` den `orchestrator`. **Codex** – startet im Projekt eine neue Sitzung. [AGENTS.md](AGENTS.md) weist der Hauptsitzung die Orchestrierung zu. Die [zwei Codex-Profile](.codex/agents/) verweisen auf dieselben Markdown-Anweisungen.
+Öffnet im Projekt eine neue Sitzung mit eurem Coding-Agenten.
 
-> Prüfe die Beleganzeige gegen die aktuelle OpenSpec-Spezifikation. Starte dafür reviewer und evaluator parallel, warte auf beide und zeige mir die Befunde. Ändere keinen Code.
+> Lies AGENTS.md. Prüfe die Beleganzeige gegen die aktuelle Spec. Übergib Review und Evals an zwei frische Subagents. Ändere keinen Code und warte auf beide Ergebnisse.
+
+[AGENTS.md](AGENTS.md) ist der Einstieg. `agents/` ist unsere Projektkonvention. Die Hauptsitzung übergibt jeder Rolle ihre Markdown-Datei ausdrücklich. Ohne Subagents funktionieren die beiden Prüfaufträge auch in getrennten Sitzungen.
 
 | Rolle | Aufgabe |
 | --- | --- |
-| [orchestrator](.github/agents/orchestrator.agent.md) | Liest den [Auftrag](openspec/specs/news-signal/spec.md), delegiert und stoppt nach höchstens drei Prüfrunden. |
-| [reviewer](.github/agents/reviewer.agent.md) | Vergleicht Code und Auftrag unabhängig und dokumentiert Abweichungen. |
-| [evaluator](.github/agents/evaluator.agent.md) | Führt die sechs Beispiele und Gegenproben aus. |
+| [Orchestrator](agents/orchestrator.md) | Liest den [Auftrag](openspec/specs/news-signal/spec.md), delegiert und stoppt nach spätestens drei Prüfrunden. |
+| [Reviewer](agents/reviewer.md) | Prüft die Fachregeln unabhängig und begründet jeden Blocker. |
+| [Evaluator](agents/evaluator.md) | Führt die sechs Beispiele und Gegenproben aus. |
 
-Das Team gibt die Änderung frei. Die abgeschlossenen Changes liegen im [OpenSpec-Archiv](openspec/changes/archive).
+## Warum ein eigener Reviewer?
 
-## Beispiel für das Review
+Ein Standardreview kann den Fehler im [Übungspatch](probe/signal.patch) ebenfalls finden. Mit der eigenen Rolle vereinbaren wir einmal, welche Fachregel immer geprüft wird, welcher Beleg zählt und wann die Factory stoppt.
 
-Der [Übungspatch](probe/signal.patch) gehört zum Startcode. Er liefert für TNO fälschlich `NEUTRAL`, weil auch eine leere Liste die Summe null hat. [BestimmeSignal](Program.cs) prüft zuerst, ob es überhaupt Treffer gibt. Das Ergebnis ist wieder `TNO | KEINE BEWERTUNG`.
+**STOPP beim Übungspatch** · `dotnet run -- TNO` liefert `NEUTRAL`. Laut Spec gilt `KEINE BEWERTUNG`. In `BestimmeSignal` ergibt die leere Liste null Punkte. Damit würde die App fehlende Daten als ausgeglichenes Signal ausgeben.
+
+Die [Korrektur](Program.cs) prüft zuerst die Trefferzahl. Bei bestandenen Prüfungen entscheidet das Team über die Freigabe. Beide Changes liegen im [OpenSpec-Archiv](openspec/changes/archive).
 
 ## Woher kommen die Meldungen?
 
