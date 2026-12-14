@@ -5,9 +5,10 @@ if (args is ["--mcp-server"])
 }
 
 string kuerzel = args.FirstOrDefault()?.Trim().ToUpperInvariant() ?? "";
-if (args.Length != 1 || kuerzel.Length == 0 || !kuerzel.All(char.IsAsciiLetterOrDigit))
+bool mitBelegen = args is [_, "--belege"];
+if ((!mitBelegen && args.Length != 1) || kuerzel.Length == 0 || !kuerzel.All(char.IsAsciiLetterOrDigit))
 {
-    Console.Error.WriteLine("Aufruf: dotnet run -- ABL");
+    Console.Error.WriteLine("Aufruf: dotnet run -- ABL [--belege]");
     return 2;
 }
 
@@ -24,7 +25,13 @@ catch (Exception fehler)
 }
 
 string signal = BestimmeSignal(treffer);
-Console.WriteLine($"{kuerzel} | {signal}");
+string ausgabe = $"{kuerzel} | {signal}";
+if (mitBelegen && treffer.Length > 0)
+{
+    var belege = treffer.Select(t => $"{t.Quelle}/{t.Regel}");
+    ausgabe += " | " + string.Join(", ", belege);
+}
+Console.WriteLine(ausgabe);
 return 0;
 
 static string BestimmeSignal(Treffer[] treffer)

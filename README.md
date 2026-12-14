@@ -1,12 +1,20 @@
 # NewsSignal · Musterlösung
 
-Den Startcode findet ihr auf dem Workshop-Branch. Hier seht ihr, wie ein Coding-Agent den Ablauf in [AGENTS.md](AGENTS.md) steuert. Zum Ausführen der C#-App genügt das .NET 10 SDK. Beim ersten Build lädt NuGet das MCP-SDK.
+Das [Startprojekt](https://github.com/forsti0506/genai-engineering-course/tree/mcp-start) enthält die Übung. Hier folgt ein Coding-Agent dem Ablauf in [AGENTS.md](AGENTS.md). Zum Ausführen der C#-App genügt das .NET 10 SDK. Beim ersten Build lädt NuGet das MCP-SDK.
 
 ```sh
 git clone -b musterloesung https://github.com/forsti0506/genai-engineering-course.git
 cd genai-engineering-course
 dotnet run -- ABL
+dotnet run -- ABL --belege
 ```
+
+```text
+ABL | NEGATIV
+ABL | NEGATIV | N1/R1, N2/R2
+```
+
+N1 meldet einen Gewinnanstieg (+1 nach R1). N2 meldet mehr Kreditausfälle (−2 nach R2). Die fiktive Alpenblick Bank erhält ein negatives Signal.
 
 ## So arbeitet die Factory
 
@@ -17,7 +25,7 @@ dotnet run -- ABL
 | [Orchestrator](AGENTS.md) | Nachbessern oder nach spätestens drei Runden stoppen? |
 | [Evals](evals.md) | Welche Fälle sichern die Änderung ab? |
 
-Die Markdown-Dateien leiten den Coding-Agenten an. Der Mensch gibt die Änderung frei.
+Für eine Probe im Agenten reicht der Auftrag „Prüfe die Beleganzeige anhand von `AGENTS.md` und der aktuellen Spec. Ändere keine Dateien.“ Die beiden abgeschlossenen Changes liegen im [OpenSpec-Archiv](openspec/changes/archive).
 
 ## Beispiel für das Review
 

@@ -21,6 +21,9 @@ Baue mit `dotnet build -warnaserror`. Führe die Fälle auf demselben Stand aus.
   pruefe 'ABL | NEGATIV' ABL
   pruefe 'HFW | POSITIV' HFW
   pruefe 'TNO | KEINE BEWERTUNG' TNO
+  pruefe 'ABL | NEGATIV | N1/R1, N2/R2' ABL --belege
+  pruefe 'HFW | POSITIV | N3/R3' HFW --belege
+  pruefe 'TNO | KEINE BEWERTUNG' TNO --belege
 )
 ```
 
