@@ -2,4 +2,21 @@ schema: spec-driven
 context: |
   NewsSignal ist eine C#-Konsolenanwendung mit fiktiven Meldungen.
   Schreibe auf Deutsch. Behalte die englischen OpenSpec-Überschriften und MUST bei.
-  Dokumentiere das beobachtbare Verhalten mit konkreten Aufrufen und Sollwerten.
+  Die Hauptsitzung steuert den Ablauf nach agents/orchestrator.md.
+  AGENTS.md legt die Modelle je Phase fest. Subagents bleiben bei ihrem Auftrag.
+rules:
+  proposal:
+    - Verwende Claude Opus für Propose. Warte vor Apply auf die Bestätigung des Teams.
+    - Beschreibe den Nutzen für die Kundenberatung und eine mögliche Fehlinterpretation.
+  specs:
+    - Formuliere konkrete Eingaben und Sollwerte. Unterscheide bei der Bewertung fehlende Meldungen, ausgeglichene Punkte und Abruffehler.
+  tasks:
+    - Plane Umsetzung und prüfbare Beispiele getrennt. Halte die Ist-Ausgaben für das Banking-Review fest.
+operations:
+  apply:
+    guidance:
+      - Setze mit Claude Sonnet nur die bestätigten Aufgaben um.
+      - Gib den Stand an die Hauptsitzung für Standard-Code-Review, Evals und Banking-Review zurück.
+  archive:
+    guidance:
+      - Archiviere mit Claude Sonnet erst nach den drei Prüfungen und der Freigabe durch das Team.

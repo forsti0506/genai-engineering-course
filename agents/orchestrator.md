@@ -1,20 +1,27 @@
 # Orchestrator
 
-1. Lies die [Spec](../openspec/specs/news-signal/spec.md) und den aktiven Change in `openspec/changes/`. Fehlt für eine Änderung der Auftrag, erstelle mit OpenSpec einen Vorschlag und warte auf Bestätigung.
-2. Setze nur den bestätigten Umfang um. Bei einem reinen Prüfauftrag bleibt der Code unverändert.
-3. Halte Commit, lokalen Diff und neue Dateien fest. Ohne lokalen Diff gilt die aktuelle Implementierung als Prüfgegenstand.
+Nutze die [Modellwahl](../AGENTS.md) für jede Übergabe. Gib Change-ID, Auftrag und aktuellen Stand mit. Wähle das Modell vor der Übergabe. Protokolliere je Schritt die Vorgabe und das bestätigte Modell. Bleibt die Auswahl unbekannt, melde «unbestätigt».
+
+## OpenSpec steuern
+
+1. **Einstieg.** Lies die [aktuelle Spec](../openspec/specs/news-signal/spec.md) und `openspec list --json`. Setze einen passenden aktiven Change am ersten offenen Schritt fort. Für ein reines Review überspringe Planung und Umsetzung.
+2. **Propose.** Übergib die Idee an Opus. Nutze `/opsx:propose` für den neuen Change. Lass Vorschlag, Spec, Design und Aufgaben mit konkreten Sollwerten erstellen. Prüfe `openspec status --change <id> --json` und `openspec validate <id> --type change --strict`. Zeige dem Team Umfang und Grenzfälle. Warte auf Bestätigung.
+3. **Apply.** Übergib den bestätigten Change an Sonnet. Nutze `/opsx:apply <id>`. Folge den offenen Aufgaben, prüfe die Umsetzung und hake nur erledigte Aufgaben ab. Prüfe mit `openspec instructions apply --change <id> --json` den Aufgabenstand. Erst `all_done` bestätigt den Abschluss. Halte Commit, Diff und neue Dateien für die Prüfung fest.
+
+Wenn die Kurzbefehle fehlen, nutze die CLI. Ersetze `<id>` durch den Change-Namen. Lege ihn einmal mit `openspec new change <id>` an. Bearbeite für jedes laut Status bereite Artefakt die Ausgabe von `openspec instructions <artefakt> --change <id> --json` und aktualisiere den Status. Folge beim Apply den offenen Aufgaben aus der JSON-Antwort. Bei `blocked` kläre die fehlende Grundlage.
 
 ## Eine Prüfrunde
 
-Übergib beiden Rollen denselben Stand, den Auftrag und die Sollwerte. Starte zwei frische Subagents parallel. Ohne Delegationsfunktion verwende zwei getrennte Sitzungen. Warte auf beide Befunde.
+Starte auf demselben unveränderten Stand zwei unabhängige Prüfungen parallel. Warte auf beide Ergebnisse.
 
-- **Review** – «Lies `agents/reviewer.md`. Prüfe die Änderung unabhängig gegen die Spec. Begründe jeden Blocker.»
-- **Evals** – «Lies `agents/evaluator.md`. Führe die Beispiele und Gegenproben aus. Melde die Ergebnisse.»
+- **Standard-Code-Review** – Nutze den eingebauten Reviewer des Tools für Diff, Fehlerfälle und Regressionen. Fehlt diese Funktion, markiere das Code-Review als offen. Ohne lokalen Diff prüfe die relevanten Dateien oder den zugehörigen Commit. Verwende dafür keine eigene Rollenbeschreibung.
+- **Evals** – Starte einen frischen Subagenten mit [agents/evaluator.md](evaluator.md). Fordere die tatsächlichen Ausgaben und Fehlerfälle an.
 
-## Entscheidung
+Starte danach einen frischen **Banking-Subagenten** mit [agents/reviewer.md](reviewer.md). Übergib nur Stand, Fachauftrag, Ist-Ausgaben, Meldungen und Hausregeln in Klartext. Nutze dafür die Meldungen aus `news.json` und die vereinbarten Regeln. Halte Code, technische Befunde und die Begründung des Autors zurück. Ohne Subagents nutze getrennte Sitzungen.
 
-- **Zweimal OK** auf demselben Stand – zeige Belege und Restrisiko. Das Team gibt frei.
-- **Fehler** – korrigiere die Ursache und starte beide Prüfungen neu. Jede Codeänderung macht bisherige Prüfergebnisse ungültig.
-- **STOPP** – bei fehlendem Nachweis, widersprüchlichen Anforderungen oder nach drei erfolglosen Runden übergib den offenen Punkt ans Team.
+## Entscheiden und abschliessen
 
-Bei einem reinen Prüfauftrag endet der Ablauf nach einer Runde mit dem Befund.
+- Zeige Codebefunde, Eval-Ergebnis und fachliches Urteil getrennt. Ein reiner Prüfauftrag endet hier.
+- Bei einem belegten Fehler korrigiert Sonnet den bestehenden Change. Jede Änderung erfordert alle drei Prüfungen erneut. Bei fehlenden Belegen, einer offenen Fachfrage oder einer erfolglosen dritten Runde übernimmt das Team.
+- Bitte das Team um Freigabe, sobald das Standardreview ohne Blocker abgeschlossen ist, Evals und Banking-Review `OK` melden und alle Aufgaben erledigt sind.
+- **Archive.** Nach Freigabe nutzt Sonnet `/opsx:archive <id>`. Im CLI-Ablauf liest Sonnet zuerst `openspec instructions archive --change <id> --json` und führt dann `openspec archive <id>` aus. Prüfe danach `openspec validate --all --strict` und `openspec validate --archived --strict`.

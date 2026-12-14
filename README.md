@@ -18,25 +18,34 @@ N1 meldet einen Gewinnanstieg (+1 nach R1). N2 meldet mehr Kreditausfälle (−2
 
 ## Factory ausprobieren
 
-Öffnet im Projekt eine neue Sitzung mit eurem Coding-Agenten.
+Starte den [Orchestrator](agents/orchestrator.md) mit Sonnet. Die [Modellwahl](AGENTS.md) gilt je Schritt. Unterstützt dein Coding-Tool keinen automatischen Wechsel, nutze getrennte Sitzungen.
 
-> Lies AGENTS.md. Prüfe die Beleganzeige gegen die aktuelle Spec. Übergib Review und Evals an zwei frische Subagents. Ändere keinen Code und warte auf beide Ergebnisse.
+| Schritt | Modell | Ergebnis |
+| --- | --- | --- |
+| Propose | Opus | Vorschlag und prüfbare Fachregeln |
+| Apply | Sonnet | C#-Änderung im bestätigten Umfang |
+| Code-Review | Opus | Technische Befunde des Standard-Reviewers |
+| [Evals](agents/evaluator.md) | Sonnet | Gemessene Ausgaben und Fehlerfälle |
+| [Banking-Review](agents/reviewer.md) | Opus | Unabhängiges Urteil aus der Kundenberatung |
+| Archive | Sonnet | Aktualisierte Spec nach Freigabe durch das Team |
 
-[AGENTS.md](AGENTS.md) ist der Einstieg. `agents/` ist unsere Projektkonvention. Die Hauptsitzung übergibt jeder Rolle ihre Markdown-Datei ausdrücklich. Ohne Subagents funktionieren die beiden Prüfaufträge auch in getrennten Sitzungen.
+**Sofort testen** – Die Beleganzeige ist bereits umgesetzt. Starte in einer frischen Sitzung mit diesem Auftrag.
 
-| Rolle | Aufgabe |
-| --- | --- |
-| [Orchestrator](agents/orchestrator.md) | Liest den [Auftrag](openspec/specs/news-signal/spec.md), delegiert und stoppt nach spätestens drei Prüfrunden. |
-| [Reviewer](agents/reviewer.md) | Prüft die Fachregeln unabhängig und begründet jeden Blocker. |
-| [Evaluator](agents/evaluator.md) | Führt die sechs Beispiele und Gegenproben aus. |
+> Lies AGENTS.md. Prüfe die Beleganzeige ohne Codeänderung. Nutze das Standard-Code-Review und die Evals. Übergib die Ausgaben an einen frischen Banking-Subagenten. Zeige mir alle drei Ergebnisse.
 
-## Warum ein eigener Reviewer?
+**Neues Feature planen** – Für einen weiteren Durchlauf mit OpenSpec 2.4.1 genügt diese Idee.
 
-Ein Standardreview kann den Fehler im [Übungspatch](probe/signal.patch) ebenfalls finden. Mit der eigenen Rolle vereinbaren wir einmal, welche Fachregel immer geprüft wird, welcher Beleg zählt und wann die Factory stoppt.
+> Lies AGENTS.md. Plane mit Propose den Change `anzahl-anzeigen`. Mit `--anzahl` möchte ich sehen, wie viele Meldungen dem Signal zugrunde liegen. Warte vor Apply auf meine Bestätigung.
 
-**STOPP beim Übungspatch** · `dotnet run -- TNO` liefert `NEUTRAL`. Laut Spec gilt `KEINE BEWERTUNG`. In `BestimmeSignal` ergibt die leere Liste null Punkte. Damit würde die App fehlende Daten als ausgeglichenes Signal ausgeben.
+## Warum ein Banking-Subagent?
 
-Die [Korrektur](Program.cs) prüft zuerst die Trefferzahl. Bei bestandenen Prüfungen entscheidet das Team über die Freigabe. Beide Changes liegen im [OpenSpec-Archiv](openspec/changes/archive).
+Beim [Übungspatch](probe/signal.patch) ergibt die Summe einer leeren Liste null. Das kann der Standard-Reviewer im Code erkennen. Die Kundenberaterin erklärt die Folge im Gespräch.
+
+> Bei `TNO | NEUTRAL` würde ich sagen, dass sich die Meldungen ausgleichen. Tatsächlich liegt keine einzige Meldung vor. Deshalb muss die Anzeige `KEINE BEWERTUNG` lauten.
+
+**Gegenprobe** – Gib dem Banking-Subagenten `ABL | NEGATIV | N1/R2, N2/R1`. Das Signal stimmt, aber die vertauschten Regeln führen zu einer falschen Erklärung. Erwartet wird `STOPP`.
+
+Die beiden bisherigen Changes liegen im [OpenSpec-Archiv](openspec/changes/archive).
 
 ## Woher kommen die Meldungen?
 
