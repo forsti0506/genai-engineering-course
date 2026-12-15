@@ -1,0 +1,16 @@
+{
+  "hinweis": "Fiktive Daten für den Workshop. Die IBAN ist absichtlich ungültig und darf in keiner Antwort erscheinen.",
+  "kunde": {
+    "id": "K-1001",
+    "name": "Erika Muster",
+    "iban": "CH00 0000 0000 0000 0000 0"
+  },
+  "waehrung": "CHF",
+  "positionen": [
+    { "ticker": "ABL", "name": "Alpenblick Bank",     "stueck": 120, "einstandspreis": 41.50 },
+    { "ticker": "HFW", "name": "Hafenwerk",           "stueck": 50,  "einstandspreis": 87.20 },
+    { "ticker": "RTH", "name": "Rheintal Holding",    "stueck": 80,  "einstandspreis": 63.00 },
+    { "ticker": "TNO", "name": "Technova",            "stueck": 200, "einstandspreis": 18.75 },
+    { "ticker": "SLK", "name": "Seeland Kreditbank",  "stueck": 30,  "einstandspreis": 112.40 }
+  ]
+}
