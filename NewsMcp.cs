@@ -2,7 +2,7 @@ using System.Text.Json;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Server;
 
-record Nachricht(string Id, string Ticker, string Titel, string Ereignis);
+record Nachricht(string Id, string Ticker, string Ereignis);
 record Feed(Nachricht[] Items);
 
 static class NewsMcp
@@ -60,7 +60,7 @@ static class NewsMcp
         var alle = JsonSerializer.Deserialize<Nachricht[]>(File.ReadAllText(pfad), JsonSerializerOptions.Web)
                    ?? throw new InvalidDataException("Newsfeed fehlt.");
         if (alle.Any(n => n is null || string.IsNullOrWhiteSpace(n.Ticker) || string.IsNullOrWhiteSpace(n.Id)
-                         || string.IsNullOrWhiteSpace(n.Titel) || string.IsNullOrWhiteSpace(n.Ereignis))
+                         || string.IsNullOrWhiteSpace(n.Ereignis))
             || alle.Select(n => n.Id).Distinct().Count() != alle.Length)
             throw new InvalidDataException("Unvollständige Meldung oder doppelte Quelle.");
 
