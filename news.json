@@ -1,5 +1,8 @@
 [
-  { "id": "N1", "ticker": "ABL", "titel": "Gewinn steigt",          "ereignis": "Gewinnanstieg" },
-  { "id": "N2", "ticker": "ABL", "titel": "Kreditausfälle steigen", "ereignis": "MehrKreditausfälle" },
-  { "id": "N3", "ticker": "HFW", "titel": "Auftragseingang wächst", "ereignis": "MehrAufträge" }
+  { "id": "N1", "ticker": "ABL", "titel": "Gewinn steigt",                   "ereignis": "Gewinnanstieg" },
+  { "id": "N2", "ticker": "ABL", "titel": "Kreditausfälle steigen",          "ereignis": "MehrKreditausfälle" },
+  { "id": "N3", "ticker": "HFW", "titel": "Auftragseingang wächst",          "ereignis": "MehrAufträge" },
+  { "id": "N4", "ticker": "RTH", "titel": "Gewinn übertrifft Erwartungen",   "ereignis": "Gewinnanstieg" },
+  { "id": "N5", "ticker": "RTH", "titel": "Neue Großaufträge",               "ereignis": "MehrAufträge" },
+  { "id": "N6", "ticker": "RTH", "titel": "Ausfälle im Leasinggeschäft steigen", "ereignis": "MehrKreditausfälle" }
 ]
