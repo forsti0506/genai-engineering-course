@@ -66,7 +66,7 @@ Den Stand eines Changes zeigen `openspec status --change <name>`, `openspec show
 
 ### Erster Durchlauf: eine Meldung ergänzen
 
-Übt den ganzen Lebenszyklus an einer kleinen Datenänderung. Die neue fiktive Firma `KST` bekommt in `news.json` eine Meldung mit dem Ereignis `MehrAufträge`. Bestehende Ausgaben sollen gleich bleiben; zusätzlich soll `dotnet run -- KST` `KST | POSITIV` ausgeben.
+Übt den ganzen Lebenszyklus an einer kleinen Datenänderung. Die neue fiktive Firma Kronstein (`KST`) bekommt in `news.json` eine Meldung mit dem Ereignis `MehrAufträge`. Bestehende Ausgaben sollen gleich bleiben; zusätzlich soll `dotnet run -- KST` `KST | POSITIV` ausgeben.
 
 **Beispielformulierung für Copilot Chat im Agent-Modus:**
 
@@ -82,13 +82,13 @@ dotnet run -- TNO
 dotnet run -- KST
 ```
 
-Wenn alle Ergebnisse stimmen, archiviert den Change, zum Beispiel mit `openspec archive kst-meldung`. Die Spec `signalbewertung` ist dann die gemeinsame Sollvorgabe für die nächste Übung.
+Wenn alle Ergebnisse stimmen, archiviert den Change, zum Beispiel mit „Archiviere kst-meldung und übernimm das Delta in die Hauptspecs.“. Die Spec `signalbewertung` ist dann die gemeinsame Sollvorgabe für die nächste Übung.
 
 ## 2 · Feature signal-auslagern
 
 Nutzt die archivierte Spec `signalbewertung` als Maßstab. Erstellt einen Change, der die Signalberechnung aus `Program.cs` in `BestimmeSignal` auslagert. Das Verhalten bleibt unverändert. Da es ein reines Refactoring ist, soll der Change keine neue Spec erzeugen: Setzt `skip_specs: true`. Lasst den Anwendungscode noch unverändert; die Umsetzung wird im nächsten Abschnitt durch einen festen Patch ersetzt.
 
-> openspec propose: Erstelle den Change `signal-auslagern`. Lagere die bestehende Signalberechnung in `Program.cs` in eine Methode namens `BestimmeSignal` aus. Das Verhalten muss der archivierten Spec `signalbewertung` entsprechen. Setze `skip_specs: true`, da sich das Sollverhalten nicht ändert. Erstelle nur die OpenSpec-Artefakte und ändere keinen Anwendungscode.
+> openspec propose: Erstelle den Change `signal-auslagern`. Lagere die bestehende Signalberechnung in `Program.cs` in eine Methode namens `BestimmeSignal` aus. Das Verhalten soll sich nicht ändern. Erstelle nur die OpenSpec-Artefakte und ändere keinen Anwendungscode.
 
 ## 3 · Review einrichten
 
@@ -104,7 +104,7 @@ git diff -- Program.cs
 
 1. Lasst den Diff in einer frischen Sitzung (in Copilot: ein neuer Chat) mit einem allgemeinen Review gegen den OpenSpec-Auftrag prüfen.
 2. Schreibt `agents/reviewer.md`. Fordert Fundstelle, Eingabe, Soll, Ist und Auswirkung. Legt fest, wann `STOPP` und wann `FREIGABE` gilt.
-3. Gebt denselben Diff und Auftrag einer zweiten frischen Sitzung mit eurer Rolle. Könnt ihr aus beiden Antworten dieselbe Freigabeentscheidung ableiten?
+3. Gebt denselben Diff und Auftrag einer zweiten frischen Sitzung und hängt dort zusätzlich eure Rolle `agents/reviewer.md` an. Könnt ihr aus beiden Antworten dieselbe Freigabeentscheidung ableiten?
 
 *Fundstelle* ist Datei und Zeile, *Eingabe* der Aufruf oder Prüfbefehl, mit dem sich der Befund nachstellen lässt. *Soll* ist die Vorgabe aus dem Auftrag, *Ist* das tatsächliche Verhalten, *Auswirkung* die Folge für Nutzer oder Fachlichkeit. `STOPP` heißt: So darf die Änderung nicht übernommen werden.
 
@@ -112,16 +112,29 @@ Bewahrt den Vorschlag für Station 4 auf. Der Ordner `agents/` ist unsere Projek
 
 ## 4 · Ablauf steuern
 
-Verweist in `AGENTS.md` auf `agents/orchestrator.md`. Copilot liest `AGENTS.md` im Projektordner automatisch (Einstellung `chat.useAgentsMdFile`, standardmäßig aktiv). Die Hauptsitzung übergibt einem neuen Subagenten ausdrücklich `agents/reviewer.md` und den Auftrag. In Copilot muss dafür das Subagent-Werkzeug (`runSubagent`) im Werkzeug-Menü des Chats aktiv sein. Ein getrennter Chat geht auch. Korrigiert den Vorschlag, prüft erneut und übergebt nach spätestens drei erfolglosen Runden ans Team. Eine Runde heißt: korrigieren und neu prüfen. Committet das Ergebnis nach der Übergabe, denn Station 5 braucht Vorschlag und Korrektur.
+Verweist in `AGENTS.md` auf `agents/orchestrator.md`. Copilot liest `AGENTS.md` im Projektordner automatisch (Einstellung `chat.useAgentsMdFile`, standardmäßig aktiv). Die Hauptsitzung übergibt einem neuen Subagenten ausdrücklich `agents/reviewer.md` und den Auftrag. In Copilot muss dafür das Subagent-Werkzeug (`runSubagent`) im Werkzeug-Menü des Chats aktiv sein. Ein getrennter Chat geht auch. Korrigiert den Vorschlag, prüft erneut und übergebt nach spätestens drei erfolglosen Runden ans Team. Eine Runde heißt: korrigieren und neu prüfen. 
 
-## 5 · Tests ergänzen (optional)
+Committet eure korrigierte `Program.cs`, sobald der Reviewer `FREIGABE` gibt oder das Team nach der Übergabe entschieden hat. Station 5 vergleicht den ursprünglichen Vorschlag aus `probe/signal.patch` mit eurer Korrektur.
 
-Legt in `agents/tester.md` Eingaben und Sollwerte fest. Der Tester führt sie aus und vergleicht zeichengenau, ohne zu urteilen. Lasst Review und Tests parallel auf demselben Stand laufen. Erkennen die Tests den Unterschied zwischen Vorschlag und Korrektur?
+## 5 · Tests ergänzen
+
+Schreibt `agents/tester.md`. Die Rolle hat zwei Teile:
+
+1. **Tests schreiben und anpassen:** Legt fest, wie der Tester aus dem Auftrag Tests ableitet. Z.B. Jedes Szenario der Spec ergibt mindestens einen xUnit-Test unter `tests/`: WHEN ist die Eingabe, THEN der Sollwert. Definiert wann und wer tests anpassen darf.
+2. **Tests ausführen und Feedback geben:** Definiert wie er tests ausführen und sein Feedback strukturieren soll.
+
+
+
+Das Testprojekt legt ihr einmalig mit `dotnet new xunit -n NewsSignal.Tests -o tests` an. Das Beispiel `UnitTest1.cs` könnt ihr löschen.
+
+Der Sollwert kommt immer aus der Spec, nie aus dem Code oder seiner aktuellen Ausgabe. `signal-auslagern` hat keine Delta-Spec, weil das Verhalten gleich bleibt. Die Tests leitet ihr hier deshalb aus `openspec/specs/signalbewertung/spec.md` ab.
+
+Lasst zuerst Teil 1 laufen, danach Teil 2 und das Review parallel auf demselben Stand. Erkennen die Tests den Unterschied zwischen Vorschlag und Korrektur?
 
 `git restore --source=origin/main Program.cs` und `git apply probe/signal.patch` stellen den Vorschlag her, `git restore Program.cs` holt eure Korrektur zurück.
 
 NewsSignal ist deterministisch, deshalb reicht ein exakter Vergleich. Evals mit Dataset, Ground Truth und Trefferquote braucht ihr, sobald ein LLM im Spiel ist: in den [Zusatzaufgaben](zusatzaufgaben.md).
 
-**Zum Abschluss jeder Station** zeigt ihr einem anderen Team ein Ergebnis, holt Feedback ein und bessert nach. Den Feature-Auftrag bekommt ihr um 16.00 Uhr. Für den Nachmittag gibt es zwei optionale [Zusatzaufgaben](zusatzaufgaben.md).
+**Zum Abschluss jeder Station** zeigt ihr einem anderen Team ein Ergebnis, holt Feedback ein und bessert nach. Den Feature-Auftrag bekommt ihr um 16.00 Uhr. Für den Nachmittag gibt es drei optionale [Zusatzaufgaben](zusatzaufgaben.md).
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec#quick-start) · [AGENTS.md](https://agents.md/) · [Copilot anpassen](https://code.visualstudio.com/docs/copilot/customization/overview) · [Subagents in Copilot](https://code.visualstudio.com/docs/copilot/agents/subagents) · [Codex mit Ollama](https://docs.ollama.com/integrations/codex)
